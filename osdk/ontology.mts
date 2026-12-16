@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,121 +34,142 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ossekai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objOssekaiCell = defineObject({
-  apiName: "OssekaiCell",
-  displayName: "Ossekai Cell",
-  pluralDisplayName: "Ossekai Cells",
-  description: "A computational cell within the ossekai organism responsible for a specific mandate function such as aggregation, observation, or dispatch.",
-  primaryKeyPropertyApiName: "cellId",
-  titlePropertyApiName: "cellId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    cellId: str(),
-    cellName: str(),
-    cellMode: str(),
-    isActive: bool(),
-    lastActivation: ts(),
-    gateId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLexiconRecord = defineObject({
-  apiName: "LexiconRecord",
-  displayName: "Lexicon Record",
-  pluralDisplayName: "Lexicon Records",
-  description: "A structured data record conforming to an AT Protocol lexicon schema, used for feed posts, attestations, and reports.",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "recordId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    recordId: str(),
-    lexiconName: str(),
-    schemaVersion: str(),
-    payloadHash: str(),
-    cellId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objAdherentMember = defineObject({
   apiName: "AdherentMember",
   displayName: "Adherent Member",
   pluralDisplayName: "Adherent Members",
-  description: "An opted-in SBT (Soulbound Token) member who receives wellbecoming nudges and digest subscriptions.",
-  primaryKeyPropertyApiName: "memberId",
-  titlePropertyApiName: "memberId",
+  description: "A registered member of the Ossekai community who has consented to digest delivery and arbitrage monitoring.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    memberId: str(),
-    displayName: str(),
-    sbtTokenId: str(),
+    entityId: str(),
+    handle: str(),
     consentStatus: str(),
     joinedAt: ts(),
-    recordId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objOssekaiCell = defineObject({
+  apiName: "OssekaiCell",
+  displayName: "Ossekai Cell",
+  pluralDisplayName: "Ossekai Cells",
+  description: "An autonomous computational cell within the Ossekai organism responsible for a specific mandate such as aggregation, arbitrage observation, or emergency advisory.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cellName: str(),
+    activationState: str(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,21 +179,22 @@ export const objArbitrageGapReport = defineObject({
   apiName: "ArbitrageGapReport",
   displayName: "Arbitrage Gap Report",
   pluralDisplayName: "Arbitrage Gap Reports",
-  description: "An analytical report identifying information asymmetries and arbitrage opportunities within the commons domain.",
-  primaryKeyPropertyApiName: "reportId",
-  titlePropertyApiName: "reportId",
+  description: "A published report identifying information-arbitrage gaps detected by the arbitrage_observer cell across source corpora.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reportId: str(),
-    gapSeverity: str(),
-    affectedSources: int(),
-    estimatedImpact: dbl(),
-    generatedAt: ts(),
-    cellId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    gapMagnitude: dbl(),
+    sourceCorpora: str(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,21 +204,23 @@ export const objWellbecomingAdvisory = defineObject({
   apiName: "WellbecomingAdvisory",
   displayName: "Wellbecoming Advisory",
   pluralDisplayName: "Wellbecoming Advisorys",
-  description: "A proactive caring notification issued to opted-in members promoting wellbecoming and emergency guidance.",
-  primaryKeyPropertyApiName: "advisoryId",
-  titlePropertyApiName: "advisoryId",
+  description: "A wellbecoming-nudge advisory issued by the Ossekai organism to guide a member toward healthier information consumption patterns.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    advisoryId: str(),
-    advisoryType: str(),
-    urgencyLevel: str(),
-    deliveryChannel: str(),
+    entityId: str(),
+    advisoryText: str(),
+    severityLevel: int(),
     issuedAt: ts(),
-    memberId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    acknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,38 +230,89 @@ export const objCharterGate = defineObject({
   apiName: "CharterGate",
   displayName: "Charter Gate",
   pluralDisplayName: "Charter Gates",
-  description: "A governance gate derived from the organizational charter that validates actions against constitutional constraints.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateId",
+  description: "A governance gate that evaluates whether an action or cell activation conforms to the Ossekai charter and ADR constraints.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    gateName: str(),
-    constraintType: str(),
-    isEnforced: bool(),
-    lastEvaluated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    gateVerdict: str(),
+    adrReference: str(),
+    evaluatedAt: ts(),
+    isBinding: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCellProducesLexicon = defineLink({
-  apiName: "cellProducesLexicon",
+export const objLexiconRecord = defineObject({
+  apiName: "LexiconRecord",
+  displayName: "Lexicon Record",
+  pluralDisplayName: "Lexicon Records",
+  description: "A structured lexicon record conforming to the Ossekai lexicon projection schema, used for cross-actor data exchange.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    lexiconName: str(),
+    schemaVersion: str(),
+    isValidated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkMemberConsentForCell = defineLink({
+  apiName: "memberConsentForCell",
   one: {
-    object: objOssekaiCell,
+    object: objAdherentMember,
     metadata: {
-      apiName: "producedRecords",
-      displayName: "producedRecords",
-      pluralDisplayName: "producedRecords",
+      apiName: "cells",
+      displayName: "cells",
+      pluralDisplayName: "cells",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLexiconRecord,
+    object: objOssekaiCell,
+    metadata: {
+      apiName: "members",
+      displayName: "members",
+      pluralDisplayName: "members",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCellProducedReport = defineLink({
+  apiName: "cellProducedReport",
+  one: {
+    object: objOssekaiCell,
+    metadata: {
+      apiName: "reports",
+      displayName: "reports",
+      pluralDisplayName: "reports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArbitrageGapReport,
     metadata: {
       apiName: "producingCell",
       displayName: "producingCell",
@@ -242,169 +320,135 @@ export const linkCellProducesLexicon = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cellId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkMemberReceivesAdvisory = defineLink({
-  apiName: "memberReceivesAdvisory",
+export const linkReportTriggeredAdvisory = defineLink({
+  apiName: "reportTriggeredAdvisory",
   one: {
-    object: objAdherentMember,
+    object: objArbitrageGapReport,
     metadata: {
-      apiName: "receivedAdvisories",
-      displayName: "receivedAdvisories",
-      pluralDisplayName: "receivedAdvisories",
+      apiName: "advisories",
+      displayName: "advisories",
+      pluralDisplayName: "advisories",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWellbecomingAdvisory,
     metadata: {
-      apiName: "recipientMember",
-      displayName: "recipientMember",
-      pluralDisplayName: "recipientMember",
+      apiName: "triggeringReport",
+      displayName: "triggeringReport",
+      pluralDisplayName: "triggeringReport",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "memberId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCellGeneratesReport = defineLink({
-  apiName: "cellGeneratesReport",
+export const linkCellGatedByCharter = defineLink({
+  apiName: "cellGatedByCharter",
   one: {
     object: objOssekaiCell,
     metadata: {
-      apiName: "generatedReports",
-      displayName: "generatedReports",
-      pluralDisplayName: "generatedReports",
+      apiName: "gates",
+      displayName: "gates",
+      pluralDisplayName: "gates",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objArbitrageGapReport,
-    metadata: {
-      apiName: "generatingCell",
-      displayName: "generatingCell",
-      pluralDisplayName: "generatingCell",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "cellId",
-});
-
-export const linkCharterGateConstrainsCell = defineLink({
-  apiName: "charterGateConstrainsCell",
-  one: {
     object: objCharterGate,
     metadata: {
-      apiName: "constrainedCells",
-      displayName: "constrainedCells",
-      pluralDisplayName: "constrainedCells",
+      apiName: "gatedCell",
+      displayName: "gatedCell",
+      pluralDisplayName: "gatedCell",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAdvisoryRecordedInLexicon = defineLink({
+  apiName: "advisoryRecordedInLexicon",
+  one: {
+    object: objWellbecomingAdvisory,
+    metadata: {
+      apiName: "lexiconRecords",
+      displayName: "lexiconRecords",
+      pluralDisplayName: "lexiconRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objOssekaiCell,
+    object: objLexiconRecord,
     metadata: {
-      apiName: "governingGate",
-      displayName: "governingGate",
-      pluralDisplayName: "governingGate",
+      apiName: "sourceAdvisory",
+      displayName: "sourceAdvisory",
+      pluralDisplayName: "sourceAdvisory",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkLexiconRecordSubscribesMember = defineLink({
-  apiName: "lexiconRecordSubscribesMember",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ossekaiInformationArbitrageToRepositoryAnchor",
   one: {
-    object: objLexiconRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "subscribedMembers",
-      displayName: "subscribedMembers",
-      pluralDisplayName: "subscribedMembers",
+      apiName: "ossekaiInformationArbitrageGovernedRecords",
+      displayName: "ossekaiInformationArbitrageGovernedRecords",
+      pluralDisplayName: "ossekaiInformationArbitrageGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAdherentMember,
     metadata: {
-      apiName: "subscribingRecord",
-      displayName: "subscribingRecord",
-      pluralDisplayName: "subscribingRecord",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "recordId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ossekaiInformationArbitrageToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ossekaiInformationArbitrageDomainItems",
+      displayName: "ossekaiInformationArbitrageDomainItems",
+      pluralDisplayName: "ossekaiInformationArbitrageDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdherentMember,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionActivateOssekaiCell = defineCreateObjectAction({
   objectType: objOssekaiCell,
   apiName: "activate-ossekai-cell",
   displayName: "Activate Ossekai Cell",
-  description: "Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp.",
+  description: "Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp.",
   status: "active",
   parameterConfiguration: {
-    cellId: reqStr(),
+    entityId: reqStr(),
     cellName: reqStr(),
-    cellMode: reqStr(),
-    isActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishArbitrageReport = defineCreateObjectAction({
-  objectType: objArbitrageGapReport,
-  apiName: "publish-arbitrage-report",
-  displayName: "Publish Arbitrage Gap Report",
-  description: "Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution.",
-  status: "active",
-  parameterConfiguration: {
-    reportId: reqStr(),
-    gapSeverity: reqStr(),
-    affectedSources: reqInt(),
-    estimatedImpact: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIssueWellbecomingNudge = defineCreateObjectAction({
-  objectType: objWellbecomingAdvisory,
-  apiName: "issue-wellbecoming-nudge",
-  displayName: "Issue Wellbecoming Nudge",
-  description: "Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator.",
-  status: "active",
-  parameterConfiguration: {
-    advisoryId: reqStr(),
-    advisoryType: reqStr(),
-    urgencyLevel: reqStr(),
-    deliveryChannel: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRevokeMemberConsent = defineCreateObjectAction({
-  objectType: objAdherentMember,
-  apiName: "revoke-member-consent",
-  displayName: "Revoke Member Consent",
-  description: "Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions.",
-  status: "active",
-  parameterConfiguration: {
-    memberId: reqStr(),
-    displayName: reqStr(),
-    sbtTokenId: reqStr(),
-    consentStatus: reqStr(),
+    activationState: reqStr(),
+    activatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +461,70 @@ export const actionEvaluateCharterGate = defineCreateObjectAction({
   objectType: objCharterGate,
   apiName: "evaluate-charter-gate",
   displayName: "Evaluate Charter Gate",
-  description: "Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints.",
+  description: "Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp.",
   status: "active",
   parameterConfiguration: {
-    gateId: reqStr(),
-    gateName: reqStr(),
-    constraintType: reqStr(),
-    isEnforced: reqBool(),
+    entityId: reqStr(),
+    gateVerdict: reqStr(),
+    adrReference: reqStr(),
+    evaluatedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueWellbecomingNudge = defineCreateObjectAction({
+  objectType: objWellbecomingAdvisory,
+  apiName: "issue-wellbecoming-nudge",
+  displayName: "Issue Wellbecoming Nudge",
+  description: "Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    advisoryText: reqStr(),
+    severityLevel: reqInt(),
+    issuedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishArbitrageReport = defineCreateObjectAction({
+  objectType: objArbitrageGapReport,
+  apiName: "publish-arbitrage-report",
+  displayName: "Publish Arbitrage Report",
+  description: "Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gapMagnitude: reqDbl(),
+    sourceCorpora: reqStr(),
+    publishedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRevokeMemberConsent = defineCreateObjectAction({
+  objectType: objAdherentMember,
+  apiName: "revoke-member-consent",
+  displayName: "Revoke Member Consent",
+  description: "Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    handle: reqStr(),
+    consentStatus: reqStr(),
+    joinedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

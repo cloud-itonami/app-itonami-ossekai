@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    constraintType: {
-      displayName: 'ConstraintType';
+    adrReference: {
+      displayName: 'AdrReference';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,20 +35,26 @@ export namespace evaluateCharterGate {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    evaluatedAt: {
+      displayName: 'EvaluatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateName: {
-      displayName: 'GateName';
+    gateVerdict: {
+      displayName: 'GateVerdict';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +65,23 @@ export namespace evaluateCharterGate {
       nullable: false;
       type: 'string';
     };
-    isEnforced: {
-      displayName: 'IsEnforced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastEvaluated: {
-      displayName: 'LastEvaluated';
+    isBinding: {
+      displayName: 'IsBinding';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace evaluateCharterGate {
   };
 
   /**
-   * Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints.
+   * Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp.
    */
   export interface Params {
-    readonly constraintType: ActionParam.PrimitiveType<'string'>;
+    readonly adrReference: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly evaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateName: ActionParam.PrimitiveType<'string'>;
+    readonly gateVerdict: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
+    readonly isBinding?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastEvaluated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace evaluateCharterGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints.
+     * Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateCharterGate.Params,
@@ -124,28 +148,31 @@ export namespace evaluateCharterGate {
 }
 
 /**
- * Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints.
+ * Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} constraintType
+ * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} evaluatedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} gateName
+ * @param {ActionParam.PrimitiveType<"string">} gateVerdict
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluated]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBinding]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateCharterGate extends ActionDefinition<evaluateCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateCharterGate';
-    description: 'Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints.';
+    description: 'Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp.';
     displayName: 'Evaluate Charter Gate';
     modifiedEntities: {
       CharterGate: {

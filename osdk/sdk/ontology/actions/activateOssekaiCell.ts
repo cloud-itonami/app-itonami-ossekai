@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateOssekaiCell {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellId: {
-      displayName: 'CellId';
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    activationState: {
+      displayName: 'ActivationState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cellMode: {
-      displayName: 'CellMode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     cellName: {
@@ -41,16 +47,16 @@ export namespace activateOssekaiCell {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -59,17 +65,17 @@ export namespace activateOssekaiCell {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastActivation: {
-      displayName: 'LastActivation';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +92,14 @@ export namespace activateOssekaiCell {
   };
 
   /**
-   * Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp.
+   * Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp.
    */
   export interface Params {
-    readonly cellId: ActionParam.PrimitiveType<'string'>;
+    readonly activatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cellMode: ActionParam.PrimitiveType<'string'>;
+    readonly activationState: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cellName: ActionParam.PrimitiveType<'string'>;
 
@@ -99,15 +107,15 @@ export namespace activateOssekaiCell {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastActivation?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace activateOssekaiCell {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp.
+     * Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateOssekaiCell.Params,
@@ -132,29 +140,30 @@ export namespace activateOssekaiCell {
 }
 
 /**
- * Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp.
+ * Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cellId
- * @param {ActionParam.PrimitiveType<"string">} cellMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} activatedAt
+ * @param {ActionParam.PrimitiveType<"string">} activationState
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cellName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [gateId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivation]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateOssekaiCell extends ActionDefinition<activateOssekaiCell.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateOssekaiCell';
-    description: 'Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp.';
+    description: 'Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp.';
     displayName: 'Activate Ossekai Cell';
     modifiedEntities: {
       OssekaiCell: {

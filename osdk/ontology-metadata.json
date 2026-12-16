@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-ossekai-cell": {
       "apiName": "activate-ossekai-cell",
-      "description": "Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp.",
+      "description": "Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp.",
       "displayName": "Activate Ossekai Cell",
       "operations": [
         {
@@ -11,22 +11,31 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "activatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "ActivatedAt",
           "required": true,
           "typeClasses": []
         },
-        "cellMode": {
+        "activationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellMode",
+          "displayName": "ActivationState",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "cellName": {
@@ -56,6 +65,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -82,15 +100,6 @@
               }
             }
           }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -127,21 +136,21 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastActivation": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastActivation",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "evaluate-charter-gate": {
       "apiName": "evaluate-charter-gate",
-      "description": "Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints.",
+      "description": "Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp.",
       "displayName": "Evaluate Charter Gate",
       "operations": [
         {
@@ -178,13 +187,22 @@
         }
       ],
       "parameters": {
-        "constraintType": {
+        "adrReference": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConstraintType",
+          "displayName": "AdrReference",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,6 +220,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -232,21 +268,12 @@
             }
           }
         },
-        "gateId": {
+        "gateVerdict": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateName",
+          "displayName": "GateVerdict",
           "required": true,
           "typeClasses": []
         },
@@ -285,21 +312,30 @@
             }
           }
         },
-        "isEnforced": {
+        "isBinding": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnforced",
-          "required": true,
+          "displayName": "IsBinding",
+          "required": false,
           "typeClasses": []
         },
-        "lastEvaluated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastEvaluated",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +363,7 @@
     },
     "issue-wellbecoming-nudge": {
       "apiName": "issue-wellbecoming-nudge",
-      "description": "Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator.",
+      "description": "Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport.",
       "displayName": "Issue Wellbecoming Nudge",
       "operations": [
         {
@@ -336,22 +372,31 @@
         }
       ],
       "parameters": {
-        "advisoryId": {
+        "acknowledged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Acknowledged",
+          "required": false,
+          "typeClasses": []
+        },
+        "advisoryText": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdvisoryId",
+          "displayName": "AdvisoryText",
           "required": true,
           "typeClasses": []
         },
-        "advisoryType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdvisoryType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -363,21 +408,21 @@
           "required": true,
           "typeClasses": []
         },
-        "deliveryChannel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeliveryChannel",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -449,16 +494,34 @@
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "memberId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -468,15 +531,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "urgencyLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UrgencyLevel",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -494,8 +548,8 @@
     },
     "publish-arbitrage-report": {
       "apiName": "publish-arbitrage-report",
-      "description": "Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution.",
-      "displayName": "Publish Arbitrage Gap Report",
+      "description": "Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest.",
+      "displayName": "Publish Arbitrage Report",
       "operations": [
         {
           "objectTypeApiName": "ArbitrageGapReport",
@@ -503,21 +557,12 @@
         }
       ],
       "parameters": {
-        "affectedSources": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AffectedSources",
-          "required": true,
-          "typeClasses": []
-        },
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -539,12 +584,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedImpact": {
+        "entityId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EstimatedImpact",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -575,22 +620,13 @@
             }
           }
         },
-        "gapSeverity": {
+        "gapMagnitude": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GapSeverity",
+          "displayName": "GapMagnitude",
           "required": true,
-          "typeClasses": []
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -628,12 +664,39 @@
             }
           }
         },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCorpora": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCorpora",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +724,7 @@
     },
     "revoke-member-consent": {
       "apiName": "revoke-member-consent",
-      "description": "Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions.",
+      "description": "Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells.",
       "displayName": "Revoke Member Consent",
       "operations": [
         {
@@ -670,6 +733,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "consentStatus": {
           "dataType": {
             "type": "string"
@@ -688,21 +760,21 @@
           "required": true,
           "typeClasses": []
         },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -768,40 +840,49 @@
             }
           }
         },
+        "handle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Handle",
+          "required": true,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
         "joinedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "JoinedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "memberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MemberId",
           "required": true,
           "typeClasses": []
         },
-        "recordId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecordId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sbtTokenId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SbtTokenId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -829,117 +910,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ossekai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AdherentMember": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,20 +1021,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "receivedAdvisories",
+          "apiName": "cells",
           "cardinality": "MANY",
-          "displayName": "receivedAdvisories",
-          "linkTypeRid": "ri.AdherentMember.member-receives-advisory.WellbecomingAdvisory",
-          "objectTypeApiName": "WellbecomingAdvisory",
+          "displayName": "cells",
+          "linkTypeRid": "ri.AdherentMember.member-consent-for-cell.OssekaiCell",
+          "objectTypeApiName": "OssekaiCell",
           "status": "ACTIVE"
         },
         {
-          "apiName": "subscribingRecord",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "subscribingRecord",
-          "foreignKeyPropertyApiName": "recordId",
-          "linkTypeRid": "ri.LexiconRecord.lexicon-record-subscribes-member.AdherentMember",
-          "objectTypeApiName": "LexiconRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ossekai-information-arbitrage-to-repository-anchor.AdherentMember",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ossekai-information-arbitrage-to-canonical-parent.AdherentMember",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1051,7 @@
         "aliases": [],
         "apiName": "AdherentMember",
         "datasources": [],
-        "description": "An opted-in SBT (Soulbound Token) member who receives wellbecoming nudges and digest subscriptions.",
+        "description": "A registered member of the Ossekai community who has consented to digest delivery and arbitrage monitoring.",
         "displayName": "Adherent Member",
         "icon": {
           "color": "#2D72D2",
@@ -977,8 +1059,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "memberId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AdherentMember.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "consentStatus": {
             "dataType": {
               "type": "string"
@@ -1003,24 +1097,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.AdherentMember.displayName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AdherentMember.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AdherentMember.entityId",
             "status": {
               "type": "active"
             },
@@ -1051,6 +1145,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "handle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Handle",
+            "rid": "ri.AdherentMember.handle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.AdherentMember.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "joinedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1063,36 +1181,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.AdherentMember.memberId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AdherentMember.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordId",
-            "rid": "ri.AdherentMember.recordId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sbtTokenId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SbtTokenId",
-            "rid": "ri.AdherentMember.sbtTokenId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AdherentMember.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1126,14 +1232,14 @@
         },
         "rid": "ri.AdherentMember",
         "status": "ACTIVE",
-        "titleProperty": "memberId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ArbitrageGapReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,12 +1248,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "generatingCell",
+          "apiName": "producingCell",
           "cardinality": "ONE",
-          "displayName": "generatingCell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.OssekaiCell.cell-generates-report.ArbitrageGapReport",
+          "displayName": "producingCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OssekaiCell.cell-produced-report.ArbitrageGapReport",
           "objectTypeApiName": "OssekaiCell",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "advisories",
+          "cardinality": "MANY",
+          "displayName": "advisories",
+          "linkTypeRid": "ri.ArbitrageGapReport.report-triggered-advisory.WellbecomingAdvisory",
+          "objectTypeApiName": "WellbecomingAdvisory",
           "status": "ACTIVE"
         }
       ],
@@ -1155,7 +1269,7 @@
         "aliases": [],
         "apiName": "ArbitrageGapReport",
         "datasources": [],
-        "description": "An analytical report identifying information asymmetries and arbitrage opportunities within the commons domain.",
+        "description": "A published report identifying information-arbitrage gaps detected by the arbitrage_observer cell across source corpora.",
         "displayName": "Arbitrage Gap Report",
         "icon": {
           "color": "#2D72D2",
@@ -1163,26 +1277,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reportId",
+        "primaryKey": "entityId",
         "properties": {
-          "affectedSources": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "AffectedSources",
-            "rid": "ri.ArbitrageGapReport.affectedSources",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.ArbitrageGapReport.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ArbitrageGapReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1213,12 +1315,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedImpact": {
+          "entityId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "EstimatedImpact",
-            "rid": "ri.ArbitrageGapReport.estimatedImpact",
+            "displayName": "EntityId",
+            "rid": "ri.ArbitrageGapReport.entityId",
             "status": {
               "type": "active"
             },
@@ -1237,24 +1339,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gapSeverity": {
+          "gapMagnitude": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "GapSeverity",
-            "rid": "ri.ArbitrageGapReport.gapSeverity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.ArbitrageGapReport.generatedAt",
+            "displayName": "GapMagnitude",
+            "rid": "ri.ArbitrageGapReport.gapMagnitude",
             "status": {
               "type": "active"
             },
@@ -1273,12 +1363,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.ArbitrageGapReport.reportId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ArbitrageGapReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.ArbitrageGapReport.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ArbitrageGapReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCorpora": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCorpora",
+            "rid": "ri.ArbitrageGapReport.sourceCorpora",
             "status": {
               "type": "active"
             },
@@ -1312,14 +1438,14 @@
         },
         "rid": "ri.ArbitrageGapReport",
         "status": "ACTIVE",
-        "titleProperty": "reportId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1328,10 +1454,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedCells",
-          "cardinality": "MANY",
-          "displayName": "constrainedCells",
-          "linkTypeRid": "ri.CharterGate.charter-gate-constrains-cell.OssekaiCell",
+          "apiName": "gatedCell",
+          "cardinality": "ONE",
+          "displayName": "gatedCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OssekaiCell.cell-gated-by-charter.CharterGate",
           "objectTypeApiName": "OssekaiCell",
           "status": "ACTIVE"
         }
@@ -1340,7 +1467,7 @@
         "aliases": [],
         "apiName": "CharterGate",
         "datasources": [],
-        "description": "A governance gate derived from the organizational charter that validates actions against constitutional constraints.",
+        "description": "A governance gate that evaluates whether an action or cell activation conforms to the Ossekai charter and ADR constraints.",
         "displayName": "Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1348,14 +1475,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "entityId",
         "properties": {
-          "constraintType": {
+          "adrReference": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConstraintType",
-            "rid": "ri.CharterGate.constraintType",
+            "displayName": "AdrReference",
+            "rid": "ri.CharterGate.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1386,6 +1525,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CharterGate.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.CharterGate.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1398,24 +1561,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateId": {
+          "gateVerdict": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateId",
-            "rid": "ri.CharterGate.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateName",
-            "rid": "ri.CharterGate.gateName",
+            "displayName": "GateVerdict",
+            "rid": "ri.CharterGate.gateVerdict",
             "status": {
               "type": "active"
             },
@@ -1434,24 +1585,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "isBinding": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.CharterGate.isEnforced",
+            "displayName": "IsBinding",
+            "rid": "ri.CharterGate.isBinding",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastEvaluated",
-            "rid": "ri.CharterGate.lastEvaluated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1485,14 +1648,14 @@
         },
         "rid": "ri.CharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LexiconRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1501,20 +1664,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingCell",
+          "apiName": "sourceAdvisory",
           "cardinality": "ONE",
-          "displayName": "producingCell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.OssekaiCell.cell-produces-lexicon.LexiconRecord",
-          "objectTypeApiName": "OssekaiCell",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "subscribedMembers",
-          "cardinality": "MANY",
-          "displayName": "subscribedMembers",
-          "linkTypeRid": "ri.LexiconRecord.lexicon-record-subscribes-member.AdherentMember",
-          "objectTypeApiName": "AdherentMember",
+          "displayName": "sourceAdvisory",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WellbecomingAdvisory.advisory-recorded-in-lexicon.LexiconRecord",
+          "objectTypeApiName": "WellbecomingAdvisory",
           "status": "ACTIVE"
         }
       ],
@@ -1522,7 +1677,7 @@
         "aliases": [],
         "apiName": "LexiconRecord",
         "datasources": [],
-        "description": "A structured data record conforming to an AT Protocol lexicon schema, used for feed posts, attestations, and reports.",
+        "description": "A structured lexicon record conforming to the Ossekai lexicon projection schema, used for cross-actor data exchange.",
         "displayName": "Lexicon Record",
         "icon": {
           "color": "#2D72D2",
@@ -1530,14 +1685,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "recordId",
+        "primaryKey": "entityId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.LexiconRecord.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LexiconRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1568,6 +1723,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.LexiconRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1592,6 +1759,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isValidated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsValidated",
+            "rid": "ri.LexiconRecord.isValidated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lexiconName": {
             "dataType": {
               "type": "string"
@@ -1604,24 +1783,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.LexiconRecord.payloadHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LexiconRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordId",
-            "rid": "ri.LexiconRecord.recordId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LexiconRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1667,14 +1846,14 @@
         },
         "rid": "ri.LexiconRecord",
         "status": "ACTIVE",
-        "titleProperty": "recordId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "OssekaiCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1683,27 +1862,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedRecords",
-          "cardinality": "MANY",
-          "displayName": "producedRecords",
-          "linkTypeRid": "ri.OssekaiCell.cell-produces-lexicon.LexiconRecord",
-          "objectTypeApiName": "LexiconRecord",
+          "apiName": "members",
+          "cardinality": "ONE",
+          "displayName": "members",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AdherentMember.member-consent-for-cell.OssekaiCell",
+          "objectTypeApiName": "AdherentMember",
           "status": "ACTIVE"
         },
         {
-          "apiName": "generatedReports",
+          "apiName": "reports",
           "cardinality": "MANY",
-          "displayName": "generatedReports",
-          "linkTypeRid": "ri.OssekaiCell.cell-generates-report.ArbitrageGapReport",
+          "displayName": "reports",
+          "linkTypeRid": "ri.OssekaiCell.cell-produced-report.ArbitrageGapReport",
           "objectTypeApiName": "ArbitrageGapReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingGate",
-          "cardinality": "ONE",
-          "displayName": "governingGate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.CharterGate.charter-gate-constrains-cell.OssekaiCell",
+          "apiName": "gates",
+          "cardinality": "MANY",
+          "displayName": "gates",
+          "linkTypeRid": "ri.OssekaiCell.cell-gated-by-charter.CharterGate",
           "objectTypeApiName": "CharterGate",
           "status": "ACTIVE"
         }
@@ -1712,7 +1891,7 @@
         "aliases": [],
         "apiName": "OssekaiCell",
         "datasources": [],
-        "description": "A computational cell within the ossekai organism responsible for a specific mandate function such as aggregation, observation, or dispatch.",
+        "description": "An autonomous computational cell within the Ossekai organism responsible for a specific mandate such as aggregation, arbitrage observation, or emergency advisory.",
         "displayName": "Ossekai Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1720,26 +1899,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cellId",
+        "primaryKey": "entityId",
         "properties": {
-          "cellId": {
+          "activatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CellId",
-            "rid": "ri.OssekaiCell.cellId",
+            "displayName": "ActivatedAt",
+            "rid": "ri.OssekaiCell.activatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellMode": {
+          "activationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellMode",
-            "rid": "ri.OssekaiCell.cellMode",
+            "displayName": "ActivationState",
+            "rid": "ri.OssekaiCell.activationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OssekaiCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1782,24 +1973,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.OssekaiCell.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.OssekaiCell.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateId",
-            "rid": "ri.OssekaiCell.gateId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.OssekaiCell.executionMode",
             "status": {
               "type": "active"
             },
@@ -1818,24 +2009,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.OssekaiCell.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OssekaiCell.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActivation": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastActivation",
-            "rid": "ri.OssekaiCell.lastActivation",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OssekaiCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1869,14 +2060,14 @@
         },
         "rid": "ri.OssekaiCell",
         "status": "ACTIVE",
-        "titleProperty": "cellId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WellbecomingAdvisory": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1885,12 +2076,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "recipientMember",
+          "apiName": "triggeringReport",
           "cardinality": "ONE",
-          "displayName": "recipientMember",
-          "foreignKeyPropertyApiName": "memberId",
-          "linkTypeRid": "ri.AdherentMember.member-receives-advisory.WellbecomingAdvisory",
-          "objectTypeApiName": "AdherentMember",
+          "displayName": "triggeringReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ArbitrageGapReport.report-triggered-advisory.WellbecomingAdvisory",
+          "objectTypeApiName": "ArbitrageGapReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "lexiconRecords",
+          "cardinality": "MANY",
+          "displayName": "lexiconRecords",
+          "linkTypeRid": "ri.WellbecomingAdvisory.advisory-recorded-in-lexicon.LexiconRecord",
+          "objectTypeApiName": "LexiconRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1898,7 +2097,7 @@
         "aliases": [],
         "apiName": "WellbecomingAdvisory",
         "datasources": [],
-        "description": "A proactive caring notification issued to opted-in members promoting wellbecoming and emergency guidance.",
+        "description": "A wellbecoming-nudge advisory issued by the Ossekai organism to guide a member toward healthier information consumption patterns.",
         "displayName": "Wellbecoming Advisory",
         "icon": {
           "color": "#2D72D2",
@@ -1906,26 +2105,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "advisoryId",
+        "primaryKey": "entityId",
         "properties": {
-          "advisoryId": {
+          "acknowledged": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "AdvisoryId",
-            "rid": "ri.WellbecomingAdvisory.advisoryId",
+            "displayName": "Acknowledged",
+            "rid": "ri.WellbecomingAdvisory.acknowledged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "advisoryType": {
+          "advisoryText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdvisoryType",
-            "rid": "ri.WellbecomingAdvisory.advisoryType",
+            "displayName": "AdvisoryText",
+            "rid": "ri.WellbecomingAdvisory.advisoryText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellbecomingAdvisory.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1944,24 +2155,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deliveryChannel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeliveryChannel",
-            "rid": "ri.WellbecomingAdvisory.deliveryChannel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WellbecomingAdvisory.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WellbecomingAdvisory.entityId",
             "status": {
               "type": "active"
             },
@@ -2004,12 +2215,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.WellbecomingAdvisory.memberId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellbecomingAdvisory.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellbecomingAdvisory.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.WellbecomingAdvisory.severityLevel",
             "status": {
               "type": "active"
             },
@@ -2022,18 +2257,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.WellbecomingAdvisory.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "urgencyLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "UrgencyLevel",
-            "rid": "ri.WellbecomingAdvisory.urgencyLevel",
             "status": {
               "type": "active"
             },
@@ -2055,57 +2278,179 @@
         },
         "rid": "ri.WellbecomingAdvisory",
         "status": "ACTIVE",
-        "titleProperty": "advisoryId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ossekaiInformationArbitrageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "ossekaiInformationArbitrageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ossekai-information-arbitrage-to-repository-anchor.AdherentMember",
+          "objectTypeApiName": "AdherentMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ossekaiInformationArbitrageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "ossekaiInformationArbitrageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ossekai-information-arbitrage-to-canonical-parent.AdherentMember",
+          "objectTypeApiName": "AdherentMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOssekai",
-    "description": "Ontology for a non-profit religious-corp artificial-organism actor that eliminates information arbitrage and issues wellbecoming nudges via AT Protocol feed generation and mention dispatch.",
+    "description": "Governed ontology for a non-profit religious-corp artificial-organism actor that eliminates information arbitrage and issues wellbecoming nudges via AT Protocol membrane.",
     "displayName": "Ossekai Information-Arbitrage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ossekai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

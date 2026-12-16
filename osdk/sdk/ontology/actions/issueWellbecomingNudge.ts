@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueWellbecomingNudge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    advisoryId: {
-      displayName: 'AdvisoryId';
+    acknowledged: {
+      displayName: 'Acknowledged';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    advisoryText: {
+      displayName: 'AdvisoryText';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    advisoryType: {
-      displayName: 'AdvisoryType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,17 +35,17 @@ export namespace issueWellbecomingNudge {
       nullable: false;
       type: 'timestamp';
     };
-    deliveryChannel: {
-      displayName: 'DeliveryChannel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -56,26 +62,32 @@ export namespace issueWellbecomingNudge {
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    memberId: {
-      displayName: 'MemberId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    urgencyLevel: {
-      displayName: 'UrgencyLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -86,30 +98,34 @@ export namespace issueWellbecomingNudge {
   };
 
   /**
-   * Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator.
+   * Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport.
    */
   export interface Params {
-    readonly advisoryId: ActionParam.PrimitiveType<'string'>;
+    readonly acknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly advisoryType: ActionParam.PrimitiveType<'string'>;
+    readonly advisoryText: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deliveryChannel: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly memberId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly urgencyLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +133,7 @@ export namespace issueWellbecomingNudge {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator.
+     * Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueWellbecomingNudge.Params,
@@ -132,29 +148,31 @@ export namespace issueWellbecomingNudge {
 }
 
 /**
- * Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator.
+ * Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} advisoryId
- * @param {ActionParam.PrimitiveType<"string">} advisoryType
+ * @param {ActionParam.PrimitiveType<"boolean">} [acknowledged]
+ * @param {ActionParam.PrimitiveType<"string">} advisoryText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deliveryChannel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"string">} [memberId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} urgencyLevel
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueWellbecomingNudge extends ActionDefinition<issueWellbecomingNudge.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueWellbecomingNudge';
-    description: 'Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator.';
+    description: 'Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport.';
     displayName: 'Issue Wellbecoming Nudge';
     modifiedEntities: {
       WellbecomingAdvisory: {

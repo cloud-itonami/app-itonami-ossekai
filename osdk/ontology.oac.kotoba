@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ossekai")
   (:iri-base "https://itonami.cloud/ns/ossekai-information-arbitrage#")
-
-  (class :ossekai-information-arbitrage/OssekaiCell
-    (:extends [:kotoba/Resource])
-    (:implements [:ossekai-information-arbitrage/DomainGovernedArtifact])
-    (:primary-key :ossekai-information-arbitrage/cellId)
-    (:required [:ossekai-information-arbitrage/cellId :ossekai-information-arbitrage/cellName :ossekai-information-arbitrage/cellMode :ossekai-information-arbitrage/isActive :ossekai-information-arbitrage/lastActivation :ossekai-information-arbitrage/gateId])
-    (:invariant "The organism must maintain at least one active cell in aggregate-publication mode to fulfill its primary mandate of information-arbitrage el")
-    (:meaning "root-aggregate"))
-
-  (class :ossekai-information-arbitrage/LexiconRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:ossekai-information-arbitrage/DomainGovernedArtifact])
-    (:primary-key :ossekai-information-arbitrage/recordId)
-    (:required [:ossekai-information-arbitrage/recordId :ossekai-information-arbitrage/lexiconName :ossekai-information-arbitrage/schemaVersion :ossekai-information-arbitrage/payloadHash :ossekai-information-arbitrage/cellId])
-    (:invariant "No WellbecomingAdvisory may be delivered to an AdherentMember whose consentStatus is not 'granted'; revoked or pending members must be exclu")
-    (:meaning "governance-boundary"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :ossekai-information-arbitrage/AdherentMember
     (:extends [:kotoba/Resource])
-    (:implements [:ossekai-information-arbitrage/DomainGovernedArtifact])
-    (:primary-key :ossekai-information-arbitrage/memberId)
-    (:required [:ossekai-information-arbitrage/memberId :ossekai-information-arbitrage/displayName :ossekai-information-arbitrage/sbtTokenId :ossekai-information-arbitrage/consentStatus :ossekai-information-arbitrage/joinedAt :ossekai-information-arbitrage/recordId])
-    (:invariant "Every LexiconRecord must conform to its declared lexiconName schema version; records with mismatched schemaVersion or invalid payloadHash mu")
-    (:meaning "schema-validation"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ossekai-information-arbitrage/entityId)
+    (:required [:ossekai-information-arbitrage/entityId :ossekai-information-arbitrage/handle :ossekai-information-arbitrage/consentStatus :ossekai-information-arbitrage/joinedAt :ossekai-information-arbitrage/isActive])
+    (:invariant "Every OssekaiCell must be governed by at least one CharterGate with a binding verdict before activation.")
+    (:meaning "governing-entity"))
+
+  (class :ossekai-information-arbitrage/OssekaiCell
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ossekai-information-arbitrage/entityId)
+    (:required [:ossekai-information-arbitrage/entityId :ossekai-information-arbitrage/cellName :ossekai-information-arbitrage/activationState :ossekai-information-arbitrage/activatedAt])
+    (:invariant "No WellbecomingAdvisory may be issued to an AdherentMember whose consentStatus is not active.")
+    (:meaning "access-control"))
 
   (class :ossekai-information-arbitrage/ArbitrageGapReport
     (:extends [:kotoba/Resource])
-    (:implements [:ossekai-information-arbitrage/DomainGovernedArtifact])
-    (:primary-key :ossekai-information-arbitrage/reportId)
-    (:required [:ossekai-information-arbitrage/reportId :ossekai-information-arbitrage/gapSeverity :ossekai-information-arbitrage/affectedSources :ossekai-information-arbitrage/estimatedImpact :ossekai-information-arbitrage/generatedAt :ossekai-information-arbitrage/cellId])
-    (:invariant "No ActionType may execute if it would create an autonomy conflict as defined in FINDING-G7-autonomy-conflict.md; charter gates must block co")
-    (:meaning "constitutional-constraint"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ossekai-information-arbitrage/entityId)
+    (:required [:ossekai-information-arbitrage/entityId :ossekai-information-arbitrage/gapMagnitude :ossekai-information-arbitrage/sourceCorpora :ossekai-information-arbitrage/publishedAt])
+    (:invariant "An ArbitrageGapReport must have a gapMagnitude greater than zero and a non-empty sourceCorpora field.")
+    (:meaning "domain-mandate"))
 
   (class :ossekai-information-arbitrage/WellbecomingAdvisory
     (:extends [:kotoba/Resource])
-    (:implements [:ossekai-information-arbitrage/DomainGovernedArtifact])
-    (:primary-key :ossekai-information-arbitrage/advisoryId)
-    (:required [:ossekai-information-arbitrage/advisoryId :ossekai-information-arbitrage/advisoryType :ossekai-information-arbitrage/urgencyLevel :ossekai-information-arbitrage/deliveryChannel :ossekai-information-arbitrage/issuedAt :ossekai-information-arbitrage/memberId])
-    (:invariant "All public-good intel summaries must be surfaced exclusively via AT Protocol feed generation (feed.ossekai.wellbecoming); no email or SMTP c")
-    (:meaning "distribution-boundary"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ossekai-information-arbitrage/entityId)
+    (:required [:ossekai-information-arbitrage/entityId :ossekai-information-arbitrage/advisoryText :ossekai-information-arbitrage/severityLevel :ossekai-information-arbitrage/issuedAt :ossekai-information-arbitrage/acknowledged])
+    (:invariant "A LexiconRecord must have isValidated set to true before being referenced by any downstream cell or advisory.")
+    (:meaning "data-integrity"))
 
   (class :ossekai-information-arbitrage/CharterGate
     (:extends [:kotoba/Resource])
-    (:implements [:ossekai-information-arbitrage/DomainGovernedArtifact])
-    (:primary-key :ossekai-information-arbitrage/gateId)
-    (:required [:ossekai-information-arbitrage/gateId :ossekai-information-arbitrage/gateName :ossekai-information-arbitrage/constraintType :ossekai-information-arbitrage/isEnforced :ossekai-information-arbitrage/lastEvaluated])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ossekai-information-arbitrage/entityId)
+    (:required [:ossekai-information-arbitrage/entityId :ossekai-information-arbitrage/gateVerdict :ossekai-information-arbitrage/adrReference :ossekai-information-arbitrage/evaluatedAt :ossekai-information-arbitrage/isBinding])
+    (:invariant "An OssekaiCell with egressPermitted set to false must not produce any ArbitrageGapReport or WellbecomingAdvisory.")
+    (:meaning "security-boundary"))
+
+  (class :ossekai-information-arbitrage/LexiconRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ossekai-information-arbitrage/entityId)
+    (:required [:ossekai-information-arbitrage/entityId :ossekai-information-arbitrage/lexiconName :ossekai-information-arbitrage/schemaVersion :ossekai-information-arbitrage/isValidated])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A governance gate derived from the organizational charter that validates actions against constitutional constraints."))
+    (:meaning "A structured lexicon record conforming to the Ossekai lexicon projection schema, used for cross-actor data exchange."))
 
-  (relation :ossekai-information-arbitrage/cellProducesLexicon
-    (:from :ossekai-information-arbitrage/OssekaiCell)
-    (:to :ossekai-information-arbitrage/LexiconRecord)
-    (:foreign-key :ossekai-information-arbitrage/cellId))
-
-  (relation :ossekai-information-arbitrage/memberReceivesAdvisory
+  (relation :ossekai-information-arbitrage/memberConsentForCell
     (:from :ossekai-information-arbitrage/AdherentMember)
-    (:to :ossekai-information-arbitrage/WellbecomingAdvisory)
-    (:foreign-key :ossekai-information-arbitrage/memberId))
+    (:to :ossekai-information-arbitrage/OssekaiCell)
+    (:foreign-key :ossekai-information-arbitrage/entityId))
 
-  (relation :ossekai-information-arbitrage/cellGeneratesReport
+  (relation :ossekai-information-arbitrage/cellProducedReport
     (:from :ossekai-information-arbitrage/OssekaiCell)
     (:to :ossekai-information-arbitrage/ArbitrageGapReport)
-    (:foreign-key :ossekai-information-arbitrage/cellId))
+    (:foreign-key :ossekai-information-arbitrage/entityId))
 
-  (relation :ossekai-information-arbitrage/charterGateConstrainsCell
-    (:from :ossekai-information-arbitrage/CharterGate)
-    (:to :ossekai-information-arbitrage/OssekaiCell)
-    (:foreign-key :ossekai-information-arbitrage/gateId))
+  (relation :ossekai-information-arbitrage/reportTriggeredAdvisory
+    (:from :ossekai-information-arbitrage/ArbitrageGapReport)
+    (:to :ossekai-information-arbitrage/WellbecomingAdvisory)
+    (:foreign-key :ossekai-information-arbitrage/entityId))
 
-  (relation :ossekai-information-arbitrage/lexiconRecordSubscribesMember
-    (:from :ossekai-information-arbitrage/LexiconRecord)
-    (:to :ossekai-information-arbitrage/AdherentMember)
-    (:foreign-key :ossekai-information-arbitrage/recordId))
+  (relation :ossekai-information-arbitrage/cellGatedByCharter
+    (:from :ossekai-information-arbitrage/OssekaiCell)
+    (:to :ossekai-information-arbitrage/CharterGate)
+    (:foreign-key :ossekai-information-arbitrage/entityId))
+
+  (relation :ossekai-information-arbitrage/advisoryRecordedInLexicon
+    (:from :ossekai-information-arbitrage/WellbecomingAdvisory)
+    (:to :ossekai-information-arbitrage/LexiconRecord)
+    (:foreign-key :ossekai-information-arbitrage/entityId))
+
+  (cross-relation :ossekai-information-arbitrage/ossekaiInformationArbitrageToRepositoryAnchor
+    (:from :ossekai-information-arbitrage/AdherentMember)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ossekai-information-arbitrage/repositoryAnchorId))
+
+  (cross-relation :ossekai-information-arbitrage/ossekaiInformationArbitrageToCanonicalParent
+    (:from :ossekai-information-arbitrage/AdherentMember)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ossekai-information-arbitrage/canonicalTargetId))
 
   (action :ossekai-information-arbitrage/activate-ossekai-cell
     (:target :ossekai-information-arbitrage/OssekaiCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activates a specific cell within the ossekai organism, setting it to operational mode and recording the activation timestamp."))
-
-  (action :ossekai-information-arbitrage/publish-arbitrage-report
-    (:target :ossekai-information-arbitrage/ArbitrageGapReport)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution."))
-
-  (action :ossekai-information-arbitrage/issue-wellbecoming-nudge
-    (:target :ossekai-information-arbitrage/WellbecomingAdvisory)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Issues a proactive wellbecoming advisory to opted-in adherent members via AT Protocol mention or custom feed generator."))
-
-  (action :ossekai-information-arbitrage/revoke-member-consent
-    (:target :ossekai-information-arbitrage/AdherentMember)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions."))
+    (:meaning "Activates a dormant OssekaiCell, transitioning its activationState to active and recording the activation timestamp."))
 
   (action :ossekai-information-arbitrage/evaluate-charter-gate
     (:target :ossekai-information-arbitrage/CharterGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs a charter gate evaluation against the current organism state to validate compliance with constitutional constraints."))
+    (:meaning "Evaluates a CharterGate against the current ADR constraints and records the gateVerdict and evaluatedAt timestamp."))
+
+  (action :ossekai-information-arbitrage/issue-wellbecoming-nudge
+    (:target :ossekai-information-arbitrage/WellbecomingAdvisory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new WellbecomingAdvisory to a member, setting severityLevel and issuedAt, and linking to the triggering ArbitrageGapReport."))
+
+  (action :ossekai-information-arbitrage/publish-arbitrage-report
+    (:target :ossekai-information-arbitrage/ArbitrageGapReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest."))
+
+  (action :ossekai-information-arbitrage/revoke-member-consent
+    (:target :ossekai-information-arbitrage/AdherentMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells."))
 
 )

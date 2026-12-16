@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.ossekaiinformationarbitrage" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiOssekai" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Ossekai Information-Arbitrage Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for a non-profit religious-corp artificial-organism actor that eliminates information arbitrage and issues wellbecoming nudges via AT Protocol feed generation and mention dispatch." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for a non-profit religious-corp artificial-organism actor that eliminates information arbitrage and issues wellbecoming nudges via AT Protocol membrane." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "ossekaiInformationArbitrageToRepositoryAnchor",
+    "fromObject": "AdherentMember",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "ossekaiInformationArbitrageToCanonicalParent",
+    "fromObject": "AdherentMember",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/ossekai-information-arbitrage-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,33 +39,33 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "OssekaiCell": "cellId",
-  "LexiconRecord": "recordId",
-  "AdherentMember": "memberId",
-  "ArbitrageGapReport": "reportId",
-  "WellbecomingAdvisory": "advisoryId",
-  "CharterGate": "gateId"
+  "AdherentMember": "entityId",
+  "OssekaiCell": "entityId",
+  "ArbitrageGapReport": "entityId",
+  "WellbecomingAdvisory": "entityId",
+  "CharterGate": "entityId",
+  "LexiconRecord": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "activate-ossekai-cell": {
     "objectType": "OssekaiCell",
-    "primaryKey": "cellId"
-  },
-  "publish-arbitrage-report": {
-    "objectType": "ArbitrageGapReport",
-    "primaryKey": "reportId"
-  },
-  "issue-wellbecoming-nudge": {
-    "objectType": "WellbecomingAdvisory",
-    "primaryKey": "advisoryId"
-  },
-  "revoke-member-consent": {
-    "objectType": "AdherentMember",
-    "primaryKey": "memberId"
+    "primaryKey": "entityId"
   },
   "evaluate-charter-gate": {
     "objectType": "CharterGate",
-    "primaryKey": "gateId"
+    "primaryKey": "entityId"
+  },
+  "issue-wellbecoming-nudge": {
+    "objectType": "WellbecomingAdvisory",
+    "primaryKey": "entityId"
+  },
+  "publish-arbitrage-report": {
+    "objectType": "ArbitrageGapReport",
+    "primaryKey": "entityId"
+  },
+  "revoke-member-consent": {
+    "objectType": "AdherentMember",
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

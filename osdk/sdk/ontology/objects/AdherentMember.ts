@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WellbecomingAdvisory } from './WellbecomingAdvisory.js';
-import type { LexiconRecord } from './LexiconRecord.js';
+import type { OssekaiCell } from './OssekaiCell.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,34 @@ import type {
 
 export namespace AdherentMember {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'consentStatus'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'handle'
+    | 'isActive'
     | 'joinedAt'
-    | 'memberId'
-    | 'recordId'
-    | 'sbtTokenId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly receivedAdvisories: WellbecomingAdvisory.ObjectSet;
-    readonly subscribingRecord: $SingleLinkAccessor<LexiconRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly cells: OssekaiCell.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +62,15 @@ export namespace AdherentMember {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +86,33 @@ export namespace AdherentMember {
     /**
      *   property status: active
      *
+     *   display name: 'Handle'
+     */
+    readonly handle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'JoinedAt'
      */
     readonly joinedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SbtTokenId'
-     */
-    readonly sbtTokenId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +146,16 @@ export interface AdherentMember extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AdherentMember';
-  primaryKeyApiName: 'memberId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AdherentMember.ObjectSet;
     props: AdherentMember.Props;
     linksType: AdherentMember.Links;
     strictProps: AdherentMember.StrictProps;
-    requiredProps: 'memberId';
+    requiredProps: 'entityId';
     apiName: 'AdherentMember';
-    description: 'An opted-in SBT (Soulbound Token) member who receives wellbecoming nudges and digest subscriptions.';
+    description: 'A registered member of the Ossekai community who has consented to digest delivery and arbitrage monitoring.';
     displayName: 'Adherent Member';
     icon: {
       type: 'blueprint';
@@ -148,19 +164,26 @@ export interface AdherentMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      receivedAdvisories: $ObjectMetadata.Link<WellbecomingAdvisory, true>;
-      subscribingRecord: $ObjectMetadata.Link<LexiconRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      cells: $ObjectMetadata.Link<OssekaiCell, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +199,15 @@ export interface AdherentMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +223,33 @@ export interface AdherentMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Handle'
+       */
+      handle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'JoinedAt'
        */
       joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SbtTokenId'
-       */
-      sbtTokenId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +265,7 @@ export interface AdherentMember extends $ObjectTypeDefinition {
     };
     rid: 'ri.AdherentMember';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +275,7 @@ export const AdherentMember = {
   type: 'object',
   apiName: 'AdherentMember',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AdherentMember',

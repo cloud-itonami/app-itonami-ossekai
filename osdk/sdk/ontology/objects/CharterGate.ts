@@ -17,29 +17,38 @@ import type {
 
 export namespace CharterGate {
   export type PropertyKeys =
-    | 'constraintType'
+    | 'adrReference'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'evaluatedAt'
     | 'executionMode'
-    | 'gateId'
-    | 'gateName'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'lastEvaluated'
+    | 'isBinding'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedCells: OssekaiCell.ObjectSet;
+    readonly gatedCell: $SingleLinkAccessor<OssekaiCell>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConstraintType'
+     *   display name: 'AdrReference'
      */
-    readonly constraintType: $PropType['string'] | undefined;
+    readonly adrReference: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,21 +64,27 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvaluatedAt'
+     */
+    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GateVerdict'
      */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateName'
-     */
-    readonly gateName: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'IsBinding'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly isBinding: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface CharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CharterGate.ObjectSet;
     props: CharterGate.Props;
     linksType: CharterGate.Links;
     strictProps: CharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'CharterGate';
-    description: 'A governance gate derived from the organizational charter that validates actions against constitutional constraints.';
+    description: 'A governance gate that evaluates whether an action or cell activation conforms to the Ossekai charter and ADR constraints.';
     displayName: 'Charter Gate';
     icon: {
       type: 'blueprint';
@@ -139,24 +160,30 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedCells: $ObjectMetadata.Link<OssekaiCell, true>;
+      gatedCell: $ObjectMetadata.Link<OssekaiCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConstraintType'
+       *   display name: 'AdrReference'
        */
-      constraintType: $PropertyDef<'string', 'nullable', 'single'>;
+      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,21 +199,27 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvaluatedAt'
+       */
+      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GateVerdict'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateName'
-       */
-      gateName: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'IsBinding'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.CharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const CharterGate = {
   type: 'object',
   apiName: 'CharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CharterGate',

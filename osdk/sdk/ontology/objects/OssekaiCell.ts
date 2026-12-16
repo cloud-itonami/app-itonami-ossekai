@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LexiconRecord } from './LexiconRecord.js';
+import type { AdherentMember } from './AdherentMember.js';
 import type { ArbitrageGapReport } from './ArbitrageGapReport.js';
 import type { CharterGate } from './CharterGate.js';
 import type {
@@ -19,38 +19,45 @@ import type {
 
 export namespace OssekaiCell {
   export type PropertyKeys =
-    | 'cellId'
-    | 'cellMode'
+    | 'activatedAt'
+    | 'activationState'
+    | 'canonicalTargetId'
     | 'cellName'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateId'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastActivation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly generatedReports: ArbitrageGapReport.ObjectSet;
-    readonly governingGate: $SingleLinkAccessor<CharterGate>;
-    readonly producedRecords: LexiconRecord.ObjectSet;
+    readonly gates: CharterGate.ObjectSet;
+    readonly members: $SingleLinkAccessor<AdherentMember>;
+    readonly reports: ArbitrageGapReport.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'ActivatedAt'
      */
-    readonly cellId: $PropType['string'];
+    readonly activatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellMode'
+     *   display name: 'ActivationState'
      */
-    readonly cellMode: $PropType['string'] | undefined;
+    readonly activationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +79,15 @@ export namespace OssekaiCell {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'ExecutionMode'
      */
-    readonly gateId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +97,15 @@ export namespace OssekaiCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActivation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastActivation: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,16 +139,16 @@ export interface OssekaiCell extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OssekaiCell';
-  primaryKeyApiName: 'cellId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OssekaiCell.ObjectSet;
     props: OssekaiCell.Props;
     linksType: OssekaiCell.Links;
     strictProps: OssekaiCell.StrictProps;
-    requiredProps: 'cellId';
+    requiredProps: 'entityId';
     apiName: 'OssekaiCell';
-    description: 'A computational cell within the ossekai organism responsible for a specific mandate function such as aggregation, observation, or dispatch.';
+    description: 'An autonomous computational cell within the Ossekai organism responsible for a specific mandate such as aggregation, arbitrage observation, or emergency advisory.';
     displayName: 'Ossekai Cell';
     icon: {
       type: 'blueprint';
@@ -150,32 +157,38 @@ export interface OssekaiCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedReports: $ObjectMetadata.Link<ArbitrageGapReport, true>;
-      governingGate: $ObjectMetadata.Link<CharterGate, false>;
-      producedRecords: $ObjectMetadata.Link<LexiconRecord, true>;
+      gates: $ObjectMetadata.Link<CharterGate, true>;
+      members: $ObjectMetadata.Link<AdherentMember, false>;
+      reports: $ObjectMetadata.Link<ArbitrageGapReport, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'ActivatedAt'
        */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellMode'
+       *   display name: 'ActivationState'
        */
-      cellMode: $PropertyDef<'string', 'nullable', 'single'>;
+      activationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +210,15 @@ export interface OssekaiCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'ExecutionMode'
        */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +228,15 @@ export interface OssekaiCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActivation'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastActivation: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,7 +252,7 @@ export interface OssekaiCell extends $ObjectTypeDefinition {
     };
     rid: 'ri.OssekaiCell';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -249,7 +262,7 @@ export const OssekaiCell = {
   type: 'object',
   apiName: 'OssekaiCell',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OssekaiCell',

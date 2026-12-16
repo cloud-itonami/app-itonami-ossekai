@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OssekaiCell } from './OssekaiCell.js';
-import type { AdherentMember } from './AdherentMember.js';
+import type { WellbecomingAdvisory } from './WellbecomingAdvisory.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,31 @@ import type {
 
 export namespace LexiconRecord {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isValidated'
     | 'lexiconName'
-    | 'payloadHash'
-    | 'recordId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'schemaVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producingCell: $SingleLinkAccessor<OssekaiCell>;
-    readonly subscribedMembers: AdherentMember.ObjectSet;
+    readonly sourceAdvisory: $SingleLinkAccessor<WellbecomingAdvisory>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +57,12 @@ export namespace LexiconRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,21 +75,27 @@ export namespace LexiconRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsValidated'
+     */
+    readonly isValidated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LexiconName'
      */
     readonly lexiconName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +135,16 @@ export interface LexiconRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LexiconRecord';
-  primaryKeyApiName: 'recordId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LexiconRecord.ObjectSet;
     props: LexiconRecord.Props;
     linksType: LexiconRecord.Links;
     strictProps: LexiconRecord.StrictProps;
-    requiredProps: 'recordId';
+    requiredProps: 'entityId';
     apiName: 'LexiconRecord';
-    description: 'A structured data record conforming to an AT Protocol lexicon schema, used for feed posts, attestations, and reports.';
+    description: 'A structured lexicon record conforming to the Ossekai lexicon projection schema, used for cross-actor data exchange.';
     displayName: 'Lexicon Record';
     icon: {
       type: 'blueprint';
@@ -141,25 +153,24 @@ export interface LexiconRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingCell: $ObjectMetadata.Link<OssekaiCell, false>;
-      subscribedMembers: $ObjectMetadata.Link<AdherentMember, true>;
+      sourceAdvisory: $ObjectMetadata.Link<WellbecomingAdvisory, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +186,12 @@ export interface LexiconRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -187,21 +204,27 @@ export interface LexiconRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsValidated'
+       */
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LexiconName'
        */
       lexiconName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +246,7 @@ export interface LexiconRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.LexiconRecord';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +256,7 @@ export const LexiconRecord = {
   type: 'object',
   apiName: 'LexiconRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LexiconRecord',

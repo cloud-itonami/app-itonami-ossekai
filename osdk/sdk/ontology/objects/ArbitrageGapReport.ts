@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OssekaiCell } from './OssekaiCell.js';
+import type { WellbecomingAdvisory } from './WellbecomingAdvisory.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,32 @@ import type {
 
 export namespace ArbitrageGapReport {
   export type PropertyKeys =
-    | 'affectedSources'
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedImpact'
+    | 'entityId'
     | 'executionMode'
-    | 'gapSeverity'
-    | 'generatedAt'
+    | 'gapMagnitude'
     | 'governanceStatus'
-    | 'reportId'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'sourceCorpora'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly generatingCell: $SingleLinkAccessor<OssekaiCell>;
+    readonly advisories: WellbecomingAdvisory.ObjectSet;
+    readonly producingCell: $SingleLinkAccessor<OssekaiCell>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedSources'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedSources: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CellId'
-     */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +59,9 @@ export namespace ArbitrageGapReport {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedImpact'
+     *   display name: 'EntityId'
      */
-    readonly estimatedImpact: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,15 +71,9 @@ export namespace ArbitrageGapReport {
     /**
      *   property status: active
      *
-     *   display name: 'GapSeverity'
+     *   display name: 'GapMagnitude'
      */
-    readonly gapSeverity: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly gapMagnitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +83,27 @@ export namespace ArbitrageGapReport {
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCorpora'
+     */
+    readonly sourceCorpora: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +137,16 @@ export interface ArbitrageGapReport extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ArbitrageGapReport';
-  primaryKeyApiName: 'reportId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ArbitrageGapReport.ObjectSet;
     props: ArbitrageGapReport.Props;
     linksType: ArbitrageGapReport.Links;
     strictProps: ArbitrageGapReport.StrictProps;
-    requiredProps: 'reportId';
+    requiredProps: 'entityId';
     apiName: 'ArbitrageGapReport';
-    description: 'An analytical report identifying information asymmetries and arbitrage opportunities within the commons domain.';
+    description: 'A published report identifying information-arbitrage gaps detected by the arbitrage_observer cell across source corpora.';
     displayName: 'Arbitrage Gap Report';
     icon: {
       type: 'blueprint';
@@ -146,30 +155,25 @@ export interface ArbitrageGapReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatingCell: $ObjectMetadata.Link<OssekaiCell, false>;
+      advisories: $ObjectMetadata.Link<WellbecomingAdvisory, true>;
+      producingCell: $ObjectMetadata.Link<OssekaiCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedSources'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedSources: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellId'
-       */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +189,9 @@ export interface ArbitrageGapReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedImpact'
+       *   display name: 'EntityId'
        */
-      estimatedImpact: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +201,9 @@ export interface ArbitrageGapReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GapSeverity'
+       *   display name: 'GapMagnitude'
        */
-      gapSeverity: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      gapMagnitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +213,27 @@ export interface ArbitrageGapReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'OntologyVerificationState'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCorpora'
+       */
+      sourceCorpora: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +249,7 @@ export interface ArbitrageGapReport extends $ObjectTypeDefinition {
     };
     rid: 'ri.ArbitrageGapReport';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +259,7 @@ export const ArbitrageGapReport = {
   type: 'object',
   apiName: 'ArbitrageGapReport',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ArbitrageGapReport',

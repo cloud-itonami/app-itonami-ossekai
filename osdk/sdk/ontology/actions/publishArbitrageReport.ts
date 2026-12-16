@@ -11,14 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishArbitrageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedSources: {
-      displayName: 'AffectedSources';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,11 +29,11 @@ export namespace publishArbitrageReport {
       nullable: false;
       type: 'boolean';
     };
-    estimatedImpact: {
-      displayName: 'EstimatedImpact';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,17 +41,11 @@ export namespace publishArbitrageReport {
       nullable: false;
       type: 'string';
     };
-    gapSeverity: {
-      displayName: 'GapSeverity';
+    gapMagnitude: {
+      displayName: 'GapMagnitude';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,8 +53,26 @@ export namespace publishArbitrageReport {
       nullable: false;
       type: 'string';
     };
-    reportId: {
-      displayName: 'ReportId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCorpora: {
+      displayName: 'SourceCorpora';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +92,30 @@ export namespace publishArbitrageReport {
   };
 
   /**
-   * Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution.
+   * Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest.
    */
   export interface Params {
-    readonly affectedSources: ActionParam.PrimitiveType<'integer'>;
-
-    readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedImpact: ActionParam.PrimitiveType<'double'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gapSeverity: ActionParam.PrimitiveType<'string'>;
-
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly gapMagnitude: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCorpora: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace publishArbitrageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution.
+     * Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishArbitrageReport.Params,
@@ -132,30 +140,31 @@ export namespace publishArbitrageReport {
 }
 
 /**
- * Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution.
+ * Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} affectedSources
- * @param {ActionParam.PrimitiveType<"string">} [cellId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} estimatedImpact
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gapSeverity
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"double">} gapMagnitude
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCorpora
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishArbitrageReport extends ActionDefinition<publishArbitrageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishArbitrageReport';
-    description: 'Publishes a newly generated arbitrage gap report to the aggregate publication pipeline for AT Protocol feed distribution.';
-    displayName: 'Publish Arbitrage Gap Report';
+    description: 'Publishes a new ArbitrageGapReport from the arbitrage_observer cell, computing gapMagnitude and recording the validationDigest.';
+    displayName: 'Publish Arbitrage Report';
     modifiedEntities: {
       ArbitrageGapReport: {
         created: true;

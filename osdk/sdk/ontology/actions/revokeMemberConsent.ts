@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeMemberConsent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     consentStatus: {
       displayName: 'ConsentStatus';
       multiplicity: false;
@@ -23,17 +29,17 @@ export namespace revokeMemberConsent {
       nullable: false;
       type: 'timestamp';
     };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,28 +53,34 @@ export namespace revokeMemberConsent {
       nullable: false;
       type: 'string';
     };
+    handle: {
+      displayName: 'Handle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     joinedAt: {
       displayName: 'JoinedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    memberId: {
-      displayName: 'MemberId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    recordId: {
-      displayName: 'RecordId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sbtTokenId: {
-      displayName: 'SbtTokenId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +98,32 @@ export namespace revokeMemberConsent {
   };
 
   /**
-   * Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions.
+   * Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly consentStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly joinedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly handle: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberId: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly recordId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly joinedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sbtTokenId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace revokeMemberConsent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions.
+     * Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeMemberConsent.Params,
@@ -132,29 +148,31 @@ export namespace revokeMemberConsent {
 }
 
 /**
- * Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions.
+ * Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} consentStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [joinedAt]
- * @param {ActionParam.PrimitiveType<"string">} memberId
- * @param {ActionParam.PrimitiveType<"string">} [recordId]
- * @param {ActionParam.PrimitiveType<"string">} sbtTokenId
+ * @param {ActionParam.PrimitiveType<"string">} handle
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} joinedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeMemberConsent extends ActionDefinition<revokeMemberConsent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeMemberConsent';
-    description: 'Revokes the consent status of an adherent member, halting all nudge delivery and digest subscriptions.';
+    description: "Revokes an AdherentMember's consent, setting consentStatus to revoked and isActive to false, and unlinking from all OssekaiCells.";
     displayName: 'Revoke Member Consent';
     modifiedEntities: {
       AdherentMember: {

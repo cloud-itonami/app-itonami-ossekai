@@ -14,7 +14,9 @@ export {
   AdherentMember,
   ArbitrageGapReport,
   CharterGate,
+  RepositoryAnchor,
   LexiconRecord,
+  SekaiShushuDomain,
   OssekaiCell,
   WellbecomingAdvisory,
 } from './ontology/objects.js';

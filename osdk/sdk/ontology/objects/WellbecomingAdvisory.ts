@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdherentMember } from './AdherentMember.js';
+import type { ArbitrageGapReport } from './ArbitrageGapReport.js';
+import type { LexiconRecord } from './LexiconRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,45 @@ import type {
 
 export namespace WellbecomingAdvisory {
   export type PropertyKeys =
-    | 'advisoryId'
-    | 'advisoryType'
+    | 'acknowledged'
+    | 'advisoryText'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deliveryChannel'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'issuedAt'
-    | 'memberId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly recipientMember: $SingleLinkAccessor<AdherentMember>;
+    readonly lexiconRecords: LexiconRecord.ObjectSet;
+    readonly triggeringReport: $SingleLinkAccessor<ArbitrageGapReport>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisoryId'
+     *   display name: 'Acknowledged'
      */
-    readonly advisoryId: $PropType['string'];
+    readonly acknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdvisoryType'
+     *   display name: 'AdvisoryText'
      */
-    readonly advisoryType: $PropType['string'] | undefined;
+    readonly advisoryText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +66,15 @@ export namespace WellbecomingAdvisory {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveryChannel'
-     */
-    readonly deliveryChannel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,21 +96,27 @@ export namespace WellbecomingAdvisory {
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface WellbecomingAdvisory extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WellbecomingAdvisory';
-  primaryKeyApiName: 'advisoryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WellbecomingAdvisory.ObjectSet;
     props: WellbecomingAdvisory.Props;
     linksType: WellbecomingAdvisory.Links;
     strictProps: WellbecomingAdvisory.StrictProps;
-    requiredProps: 'advisoryId';
+    requiredProps: 'entityId';
     apiName: 'WellbecomingAdvisory';
-    description: 'A proactive caring notification issued to opted-in members promoting wellbecoming and emergency guidance.';
+    description: 'A wellbecoming-nudge advisory issued by the Ossekai organism to guide a member toward healthier information consumption patterns.';
     displayName: 'Wellbecoming Advisory';
     icon: {
       type: 'blueprint';
@@ -146,30 +162,37 @@ export interface WellbecomingAdvisory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      recipientMember: $ObjectMetadata.Link<AdherentMember, false>;
+      lexiconRecords: $ObjectMetadata.Link<LexiconRecord, true>;
+      triggeringReport: $ObjectMetadata.Link<ArbitrageGapReport, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'advisoryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisoryId'
+       *   display name: 'Acknowledged'
        */
-      advisoryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      acknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdvisoryType'
+       *   display name: 'AdvisoryText'
        */
-      advisoryType: $PropertyDef<'string', 'nullable', 'single'>;
+      advisoryText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +202,15 @@ export interface WellbecomingAdvisory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveryChannel'
-       */
-      deliveryChannel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +232,21 @@ export interface WellbecomingAdvisory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,19 +256,13 @@ export interface WellbecomingAdvisory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WellbecomingAdvisory';
     status: 'ACTIVE';
-    titleProperty: 'advisoryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const WellbecomingAdvisory = {
   type: 'object',
   apiName: 'WellbecomingAdvisory',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'advisoryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WellbecomingAdvisory',
